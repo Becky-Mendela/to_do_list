@@ -2,25 +2,25 @@
   {
     "task": "To-dos from the previous day",
     "done": true,
-    "due_date": "2025-29-06",
+    "due_date": "2025-06-29",
     "priority": "High"
   },
   {
     "task": "Technical research",
     "done": true,
-    "due_date": "2025-1-07",
+    "due_date": "2025-07-01",
     "priority": "High"
   },
   {
     "task": "Personal stuff",
     "done": false,
-    "due_date": "2025",
+    "due_date": "2025-12-31",
     "priority": "Medium"
   },
   {
     "task": "Buy groceries",
     "done": false,
-    "due_date": "2025-6-07",
+    "due_date": "2025-07-06",
     "priority": "Low"
   }
 ]

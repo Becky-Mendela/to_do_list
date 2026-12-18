@@ -11,6 +11,7 @@ Tasks are saved to a JSON file, so they're still there the next time you run the
 - **Mark a task as done**, or choose it again to mark it as not done
 - **See only completed tasks**
 - **Delete tasks**
+- **Date checking:** due dates must be real dates in `YYYY-MM-DD` format. Anything else, such as `2025-02-30` or `next week`, is rejected and you're asked again
 - **No duplicates:** adding a task that's already on the list is refused
 - **Saved automatically:** every change is written to `tasks.json` straight away
 
@@ -40,11 +41,21 @@ Run it from inside the `to_do_list` folder. The app reads and writes `tasks.json
 '6'. Exit
 Enter an option(1-6): 2
 Your Tasks...
-1. To-dos from the previous day [completed] - Due: 2025-29-06 | Priority: High
-2. Technical research [completed] - Due: 2025-1-07 | Priority: High
-3. Personal stuff [not completed] - Due: 2025 | Priority: Medium
-4. Buy groceries [not completed] - Due: 2025-6-07 | Priority: Low
+1. To-dos from the previous day [completed] - Due: 2025-06-29 | Priority: High
+2. Technical research [completed] - Due: 2025-07-01 | Priority: High
+3. Personal stuff [not completed] - Due: 2025-12-31 | Priority: Medium
+4. Buy groceries [not completed] - Due: 2025-07-06 | Priority: Low
 ```
+
+If a due date isn't valid, the app asks again:
+
+```
+Enter due date (YYYY-MM-DD): 2025-02-30
+Invalid date. Please use the format YYYY-MM-DD, for example 2025-07-06.
+Enter due date (YYYY-MM-DD): 2025-7-6
+```
+
+A short date such as `2025-7-6` is accepted and saved as `2025-07-06`.
 
 ## How it's organised
 

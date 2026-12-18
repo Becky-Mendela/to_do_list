@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from storage import read_tasks, write_tasks
 
 TASKS_FILE_PATH= "tasks.json"
@@ -11,10 +13,18 @@ def show_menu():
     print("'4'. Completed tasks")
     print("'5'. Delete Task")
     print("'6'. Exit")
-    
+
+def ask_due_date():
+    while True:
+        due_date = input("Enter due date (YYYY-MM-DD): ").strip()
+        try:
+            return datetime.strptime(due_date, "%Y-%m-%d").strftime("%Y-%m-%d")
+        except ValueError:
+            print("Invalid date. Please use the format YYYY-MM-DD, for example 2025-07-06.")
+
 def add_task():
     task = input("Enter a task to be done: ")
-    due_date = input("Enter due date (YYYY-MM-DD): ").strip()
+    due_date = ask_due_date()
     priority = input("Enter priority (High, Medium, Low): ")
  
     if any(t['task'] == task for t in tasks):
